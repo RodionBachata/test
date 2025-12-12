@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание новой заявки</title>
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            padding: 20px;
+            background-color: #f3f4f6;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0084ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #0066cc;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            max-width: 100px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="https://via.placeholder.com/100x40?text=Логотип" alt="Логотип">
+        </div>
+        <h2>Создание новой заявки</h2>
+
+        <label for="organization">Организация:</label>
+        <input type="text" id="organization" value="ЖБИЗ" readonly>
+
+        <label for="theme">Тема заявки:</label>
+        <input type="text" id="theme" placeholder="Кратко суть проблемы">
+
+        <label for="description">Описание:</label>
+        <textarea id="description" rows="5" placeholder="Подробное описание..."></textarea>
+
+        <label for="priority">Приоритет:</label>
+        <select id="priority">
+            <option>Средний (по умолчанию)</option>
+            <option>Высокий</option>
+            <option>Низкий</option>
+        </select>
+
+        <label for="files">Вложения (скриншоты, доки):</label>
+        <input type="file" id="files" multiple>
+
+        <button onclick="sendForm()">Отправить заявку</button>
+    </div>
+
+    <script>
+        function sendForm() {
+            // Проверка обязательных полей
+            const theme = document.getElementById('theme').value.trim();
+            const description = document.getElementById('description').value.trim();
+
+            if (!theme || !description) {
+                alert("Заполните тему и описание!");
+                return;
+            }
+
+            // Собираем данные
+            const data = {
+                organization: "ЖБИЗ",
+                theme: theme,
+                description: description,
+                priority: document.getElementById('priority').value,
+                files: [] // Можно добавить обработку файлов через FileReader
+            };
+
+            // Отправляем данные в бота
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.sendData(JSON.stringify(data));
+                window.Telegram.WebApp.close(); // Закрываем окно после отправки
+            } else {
+                alert("Ошибка: Не удалось отправить данные. Убедитесь, что вы запускаете форму из Telegram.");
+            }
+        }
+    </script>
+</body>
+</html>
